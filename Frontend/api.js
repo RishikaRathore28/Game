@@ -99,7 +99,7 @@
 
         ioLoadPromise = new Promise((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = `${BACKEND_URL}/api/socket.io/socket.io.js`;
+            script.src = 'https://cdn.socket.io/4.8.1/socket.io.min.js';
             script.async = true;
             script.onload = () => {
                 if (typeof global.io === 'function') {
