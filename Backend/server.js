@@ -35,7 +35,11 @@ if (redisClient) {
     pubClient.ping(),
     subClient.ping(),
   ]).then(() => {
-    io.adapter(createAdapter(pubClient, subClient));
+    io.adapter(
+      createAdapter(pubClient, subClient, {
+        key: `just-saying-game:${process.env.VERCEL_ENV || 'development'}:socket.io`,
+      })
+    );
   });
 
   adapterReady.catch((err) => {
