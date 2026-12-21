@@ -5,14 +5,22 @@
 (function (global) {
     const SESSION_KEY = 'justSayingSession';
 
+    function normalizeBackendUrl(value) {
+        const url = new URL(String(value), global.location.href);
+        if (url.protocol === 'http:' && url.hostname.endsWith('.vercel.app')) {
+            url.protocol = 'https:';
+        }
+        return url.href.replace(/\/$/, '');
+    }
+
     function resolveBackendUrl() {
         if (global.JUST_SAYING_API_URL) {
-            return String(global.JUST_SAYING_API_URL).replace(/\/$/, '');
+            return normalizeBackendUrl(global.JUST_SAYING_API_URL);
         }
         const { protocol, origin, port } = global.location;
         // When served directly by the Node/Express backend (default port 3000 or non-dev server)
         if ((protocol === 'http:' || protocol === 'https:') && origin && port !== '5500' && port !== '5501') {
-            return origin;
+            return normalizeBackendUrl(origin);
         }
         return 'http://localhost:3000';
     }
@@ -45,11 +53,11 @@
     }
 
     function escapeHTML(value) {
-        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        return String(value ?? '').replace(/[&<>\"']/g, (char) => ({
             '&': '&amp;',
             '<': '&lt;',
             '>': '&gt;',
-            '"': '&quot;',
+            '\"': '&quot;',
             "'": '&#039;',
         })[char]);
     }
@@ -69,7 +77,7 @@
             });
         } catch (_err) {
             throw new Error(
-                `Cannot reach backend server at ${BACKEND_URL}. Start it in a terminal with "cd Backend; npm.cmd start" and open http://localhost:3000.`
+                `Cannot reach backend server at ${BACKEND_URL}. Start it in a terminal with \"cd Backend; npm.cmd start\" and open http://localhost:3000.`
             );
         }
 
@@ -99,7 +107,7 @@
 
         ioLoadPromise = new Promise((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = 'https://cdn.socket.io/4.8.1/socket.io.min.js';
+            script.src = `${BACKEND_URL}/api/socket.io/socket.io.js`;
             script.async = true;
             script.onload = () => {
                 if (typeof global.io === 'function') {
@@ -110,7 +118,7 @@
             };
             script.onerror = () => {
                 ioLoadPromise = null;
-                reject(new Error(`Could not connect to backend at ${BACKEND_URL}. Make sure the server is running.`));
+                reject(new Error('Could not load the Socket.IO client from the backend. Check the connection and reload the page.'));
             };
             document.head.appendChild(script);
         });
