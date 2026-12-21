@@ -16,6 +16,7 @@ const app = express();
 const server = http.createServer(app);
 
 const io = new Server(server, {
+  path: '/api/socket.io',
   cors: {
     origin: CLIENT_ORIGIN,
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
@@ -74,14 +75,16 @@ app.use((err, req, res, _next) => {
 // Socket.IO handlers
 registerGameSocket(io);
 
-server.listen(PORT, () => {
-  console.log(`Just Saying! backend running on http://localhost:${PORT}`);
-  if (frontendDir) {
-    console.log(`Serving static frontend from: ${frontendDir}`);
-  } else {
-    console.log('No sibling frontend/ folder found — API & Socket.IO mode active.');
-  }
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Just Saying! backend running on http://localhost:${PORT}`);
+    if (frontendDir) {
+      console.log(`Serving static frontend from: ${frontendDir}`);
+    } else {
+      console.log('No sibling frontend/ folder found — API & Socket.IO mode active.');
+    }
+  });
+}
 
 // Graceful shutdown
 function shutdown() {
