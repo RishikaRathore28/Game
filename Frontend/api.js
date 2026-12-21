@@ -1,7 +1,6 @@
 /* =========================================
    JUST SAYING! - Shared Frontend API & Socket Helper
-   Works both when served from the backend (http://localhost:3000)
-   and when opened via Live Server / file://.
+   Works both when served from the backend and from Vercel.
    ========================================= */
 (function (global) {
     const SESSION_KEY = 'justSayingSession';
@@ -100,7 +99,7 @@
 
         ioLoadPromise = new Promise((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = `${BACKEND_URL}/socket.io/socket.io.js`;
+            script.src = `${BACKEND_URL}/api/socket.io/socket.io.js`;
             script.async = true;
             script.onload = () => {
                 if (typeof global.io === 'function') {
@@ -122,7 +121,8 @@
     async function connectSocket() {
         const ioClient = await loadSocketIO();
         return ioClient(BACKEND_URL, {
-            transports: ['websocket', 'polling'],
+            path: '/api/socket.io',
+            transports: ['websocket'],
             reconnection: true,
         });
     }
