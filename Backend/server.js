@@ -99,3 +99,15 @@ process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
 module.exports = { app, server, io };
+
+
+function restoreVercelApiPath(req) {
+    const requestUrl = new URL(req.url, 'http://localhost');
+    const originalPath = requestUrl.searchParams.get('__vercel_path');
+    if (!originalPath || !originalPath.startsWith('/api/')) return;
+    requestUrl.searchParams.delete('__vercel_path');
+    req.url = originalPath + requestUrl.search;
+}
+
+server.prependListener('request', restoreVercelApiPath);
+server.prependListener('upgrade', restoreVercelApiPath);
