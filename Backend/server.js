@@ -4,9 +4,11 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { Server } = require('socket.io');
+const { createAdapter } = require('@socket.io/redis-adapter');
 
 const roomRoutes = require('./routes/roomRoutes');
 const registerGameSocket = require('./sockets/gameSocket');
+const { getRedisClient, sharedStateMiddleware } = require('./services/gameStateStore');
 const { clearRoomTimer, clearCleanupTimer } = registerGameSocket;
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -22,6 +24,46 @@ const io = new Server(server, {
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
   },
 });
+
+let adapterReady = Promise.resolve();
+const redisClient = getRedisClient();
+if (redisClient) {
+  const pubClient = redisClient.duplicate();
+  const subClient = redisClient.duplicate();
+  adapterReady = Promise.all([
+    redisClient.ping(),
+    pubClient.ping(),
+    subClient.ping(),
+  ]).then(() => {
+    io.adapter(createAdapter(pubClient, subClient));
+  });
+
+  adapterReady.catch((err) => {
+    console.error('[Socket.IO Redis Adapter Error]', err);
+  });
+  io.use((_socket, next) => {
+    adapterReady.then(
+      () => next(),
+      () => next(new Error('Realtime service is unavailable.'))
+    );
+  });
+} else if (process.env.VERCEL) {
+  io.use((_socket, next) => {
+    next(new Error('Realtime service is unavailable because Redis is not configured.'));
+  });
+}
+
+function restoreVercelApiPath(req) {
+  const requestUrl = new URL(req.url, 'http://localhost');
+  const originalPath = requestUrl.searchParams.get('__vercel_path');
+  if (!originalPath || !originalPath.startsWith('/api/')) return;
+
+  requestUrl.searchParams.delete('__vercel_path');
+  req.url = `${originalPath}${requestUrl.search}`;
+}
+
+server.prependListener('request', restoreVercelApiPath);
+server.prependListener('upgrade', restoreVercelApiPath);
 
 app.set('io', io);
 app.set('clearRoomTimer', clearRoomTimer);
@@ -46,6 +88,13 @@ app.get('/api/health', (req, res) => {
 });
 
 // API routes
+app.use('/api/rooms', (_req, _res, next) => {
+  adapterReady.then(
+    () => next(),
+    (err) => next(err)
+  );
+});
+app.use('/api/rooms', sharedStateMiddleware);
 app.use('/api/rooms', roomRoutes);
 
 // Optional: serve sibling ../frontend folder if present
@@ -99,15 +148,3 @@ process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
 module.exports = { app, server, io };
-
-
-function restoreVercelApiPath(req) {
-    const requestUrl = new URL(req.url, 'http://localhost');
-    const originalPath = requestUrl.searchParams.get('__vercel_path');
-    if (!originalPath || !originalPath.startsWith('/api/')) return;
-    requestUrl.searchParams.delete('__vercel_path');
-    req.url = originalPath + requestUrl.search;
-}
-
-server.prependListener('request', restoreVercelApiPath);
-server.prependListener('upgrade', restoreVercelApiPath);
