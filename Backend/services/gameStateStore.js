@@ -3,7 +3,8 @@ const Redis = require('ioredis');
 const Room = require('../models/Room');
 const User = require('../models/User');
 
-const STATE_KEY = 'just-saying-game:state:v1';
+const DEPLOYMENT_ENV = process.env.VERCEL_ENV || 'development';
+const STATE_KEY = `just-saying-game:${DEPLOYMENT_ENV}:state:v1`;
 const LOCK_KEY = `${STATE_KEY}:lock`;
 const LOCK_TTL_MS = 30000;
 const LOCK_WAIT_MS = 8000;
