@@ -1,4 +1,6 @@
 const { generateRoomCode } = require('../utils/gameLogic');
+const User = require('./User');
+const Game = require('./Game');
 
 const rooms = new Map();
 
@@ -168,6 +170,21 @@ class Room {
     };
   }
 
+  toState() {
+    return {
+      code: this.code,
+      hostId: this.hostId,
+      status: this.status,
+      isPublic: this.isPublic,
+      isRandomRoom: this.isRandomRoom,
+      settings: this.settings,
+      playerIds: Array.from(this.players.keys()),
+      game: this.game ? this.game.toState() : null,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+    };
+  }
+
   toJSON(viewerPlayerId = null) {
     return {
       code: this.code,
@@ -187,6 +204,33 @@ class Room {
     const room = new Room(data);
     rooms.set(room.code, room);
     return room;
+  }
+
+  static serializeAll() {
+    return Array.from(rooms.values(), (room) => room.toState());
+  }
+
+  static restoreAll(serializedRooms = []) {
+    rooms.clear();
+    for (const data of serializedRooms) {
+      const room = new Room({
+        code: data.code,
+        hostId: data.hostId,
+        settings: data.settings,
+        isPublic: data.isPublic,
+        isRandomRoom: data.isRandomRoom,
+      });
+      room.status = data.status;
+      room.players = new Map(
+        (data.playerIds || [])
+          .map((playerId) => [playerId, User.findById(playerId)])
+          .filter(([, player]) => player)
+      );
+      room.game = data.game ? Game.fromState(data.game) : null;
+      room.createdAt = data.createdAt;
+      room.updatedAt = data.updatedAt;
+      rooms.set(room.code, room);
+    }
   }
 
   static findByCode(code) {
