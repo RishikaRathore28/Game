@@ -2,6 +2,7 @@ const User = require('../models/User');
 const Room = require('../models/Room');
 const Game = require('../models/Game');
 const { sanitizeText } = require('../utils/gameLogic');
+const { withGameState } = require('../services/gameStateStore');
 
 const roomTimers = new Map();
 const cleanupTimers = new Map();
@@ -19,7 +20,7 @@ function scheduleHostReassignTimer(playerId, roomCode, durationMs, callback) {
   clearHostReassignTimer(playerId);
   const timer = setTimeout(() => {
     hostReassignTimers.delete(playerId);
-    callback();
+    runBackgroundTask(callback);
   }, durationMs);
   hostReassignTimers.set(playerId, timer);
 }
@@ -44,7 +45,7 @@ function scheduleCleanupTimer(roomCode, durationMs, callback) {
   clearCleanupTimer(roomCode);
   const timer = setTimeout(() => {
     cleanupTimers.delete(roomCode);
-    callback();
+    runBackgroundTask(callback);
   }, durationMs);
   cleanupTimers.set(roomCode, timer);
 }
@@ -53,9 +54,15 @@ function scheduleRoomTimer(roomCode, durationMs, callback) {
   clearRoomTimer(roomCode);
   const timer = setTimeout(() => {
     roomTimers.delete(roomCode);
-    callback();
+    runBackgroundTask(callback);
   }, durationMs);
   roomTimers.set(roomCode, timer);
+}
+
+function runBackgroundTask(callback) {
+  withGameState(callback).catch((err) => {
+    console.error('[Socket Background Task Error]', err);
+  });
 }
 
 function ack(callback, payload) {
@@ -243,6 +250,33 @@ function finalizeCurrentRound(io, room) {
 
 function registerGameSocket(io) {
   io.on('connection', (socket) => {
+    const registerHandler = socket.on.bind(socket);
+    socket.on = (event, handler) =>
+      registerHandler(event, (...originalArgs) => {
+        const args = originalArgs.slice();
+        const lastIndex = args.length - 1;
+        const acknowledge =
+          lastIndex >= 0 && typeof args[lastIndex] === 'function' ? args[lastIndex] : null;
+        let acknowledgement = null;
+
+        if (acknowledge) {
+          args[lastIndex] = (...response) => {
+            acknowledgement = response;
+          };
+        }
+
+        withGameState(() => handler(...args))
+          .then(() => {
+            if (acknowledge && acknowledgement) acknowledge(...acknowledgement);
+          })
+          .catch((err) => {
+            console.error('[Socket State Error]', err);
+            if (acknowledge) {
+              acknowledge({ ok: false, error: 'Unable to process game state.' });
+            }
+          });
+      });
+
     // Helper to resolve current player and room for this socket
     const getContext = () => {
       const player = User.findById(socket.data.playerId) || User.findBySocketId(socket.id);
@@ -677,7 +711,7 @@ function registerGameSocket(io) {
     // Handle disconnect
     socket.on('disconnect', () => {
       const { player, room } = getContext();
-      if (!player) return;
+      if (!player || player.socketId !== socket.id) return;
 
       player.isConnected = false;
       player.socketId = null;
@@ -688,12 +722,14 @@ function registerGameSocket(io) {
       if (room.game && room.game.phase === 'choosing' && room.game.currentChooser?.id === player.id) {
         const activeCode = room.code;
         setTimeout(() => {
-          const activeRoom = Room.findByCode(activeCode);
-          if (!activeRoom || !activeRoom.game || activeRoom.game.phase !== 'choosing') return;
-          const chooser = activeRoom.getPlayer(player.id);
-          if (chooser && !chooser.isConnected && activeRoom.game.currentChooser?.id === player.id) {
-            autoPickTarget(io, activeRoom);
-          }
+          runBackgroundTask(() => {
+            const activeRoom = Room.findByCode(activeCode);
+            if (!activeRoom || !activeRoom.game || activeRoom.game.phase !== 'choosing') return;
+            const chooser = activeRoom.getPlayer(player.id);
+            if (chooser && !chooser.isConnected && activeRoom.game.currentChooser?.id === player.id) {
+              autoPickTarget(io, activeRoom);
+            }
+          });
         }, 5000);
       }
 
