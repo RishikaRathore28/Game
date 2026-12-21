@@ -1,0 +1,1311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Just Saying!</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. GLOBAL STYLES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #e8f2f8;
+            --white: #FFFCF7;
+            --green: #432355;
+            --green-light: #D9E7DC;
+            --coral: #e5534b;
+            --gold: #E9C46A;
+            --text: #4d215d;
+            --muted: #81766C;
+            --border: #E9DED1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. NAVIGATION BAR */
+
+        .navbar {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 50px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green);
+            color: white;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        /* 3. HERO SECTION */
+
+        .hero {
+            max-width: 1250px;
+            min-height: 570px;
+            margin: auto;
+            padding: 55px 35px 65px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            margin-bottom: 24px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+        }
+
+        .eyebrow span {
+            width: 8px;
+            height: 8px;
+            background: var(--coral);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--green);
+            font-size: clamp(48px, 6vw, 76px);
+            line-height: 1.03;
+            letter-spacing: -3px;
+            font-weight: 800;
+        }
+
+        .hero h1 .highlight {
+            color: var(--coral);
+        }
+
+        .hero-description {
+            max-width: 450px;
+            margin-top: 23px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-description strong {
+            color: var(--green);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 49px;
+            padding: 0 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: white;
+            box-shadow: 0 7px 16px rgba(244, 119, 112, 0.19);
+        }
+
+        .btn-primary:hover {
+            background: #E96560;
+            transform: translateY(-3px);
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 23px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero-note span {
+            color: var(--green);
+            font-size: 17px;
+        }
+
+        /* 4. PLAYER SETUP CARD */
+
+        .hero-visual {
+            width: 100%;
+            max-width: 475px;
+            justify-self: end;
+        }
+
+        .player-card {
+            padding: 27px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            box-shadow: 0 18px 45px rgba(23, 72, 61, 0.08);
+        }
+
+        .card-heading {
+            margin-bottom: 23px;
+        }
+
+        .card-heading h2 {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .card-heading p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .name-input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            margin-bottom: 22px;
+            background: #FAF7F1;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(23, 72, 61, 0.08);
+        }
+
+        .name-input::placeholder {
+            color: #B1A69B;
+        }
+
+        /* 5. CORRECTED EMOJI PICKER */
+
+        .emoji-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 3px;
+            margin-bottom: 23px;
+        }
+
+        .emoji-picker input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .emoji-picker label {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #FAF7F1;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .emoji-picker label:hover {
+            transform: translateY(-3px);
+            border-color: var(--coral);
+        }
+
+        .emoji-picker input[type="radio"]:checked + label {
+            background: #FCE6E1;
+            border: 2px solid var(--coral);
+            transform: scale(1.08);
+        }
+
+        .emoji-picker input[type="radio"]:focus-visible + label {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
+        }
+
+        /* 6. PLAYER PREVIEW */
+
+        .player-preview {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px;
+            margin-bottom: 19px;
+            background: #F4F2EB;
+            border-radius: 14px;
+        }
+
+        .preview-avatar {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green-light);
+            border-radius: 50%;
+            font-size: 25px;
+        }
+
+        .preview-info {
+            flex: 1;
+        }
+
+        .preview-info small {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .preview-info h3 {
+            margin-top: 4px;
+            color: var(--green);
+            font-size: 15px;
+        }
+
+        .ready-label {
+            padding: 6px 9px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .create-button {
+            width: 100%;
+        }
+
+        .card-footnote {
+            margin-top: 13px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* 7. PLAYER LIMIT INFORMATION */
+
+        .player-limit {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 16px;
+            padding: 18px;
+            background: var(--green);
+            color: white;
+            border-radius: 17px;
+        }
+
+        .limit-icon {
+            font-size: 28px;
+        }
+
+        .limit-text {
+            flex: 1;
+        }
+
+        .limit-text h3 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .limit-text p {
+            margin-top: 4px;
+            color: #D9E7DC;
+            font-size: 11px;
+        }
+
+        .limit-badge {
+            padding: 8px 11px;
+            background: var(--gold);
+            color: var(--green);
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* 8. JOIN ROOM SECTION */
+
+        .join-section {
+            max-width: 850px;
+            margin: 0 auto 75px;
+            padding: 0 25px;
+        }
+
+        .join-section details {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+        }
+
+        .join-section summary {
+            padding: 21px 25px;
+            color: var(--green);
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .join-section summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .join-section summary::after {
+            content: '+';
+            font-size: 23px;
+            color: var(--coral);
+        }
+
+        .join-section details[open] summary::after {
+            content: '−';
+        }
+
+        .join-form {
+            display: flex;
+            gap: 12px;
+            padding: 0 25px 23px;
+        }
+
+        .join-form input {
+            flex: 1;
+            min-width: 0;
+            height: 48px;
+            padding: 0 14px;
+            background: #FAF7F1;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .join-form input:focus {
+            border-color: var(--green);
+        }
+
+        /* 9. HOW TO PLAY SECTION */
+
+        .how-section {
+            padding: 80px 30px;
+            background: var(--white);
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-tag {
+            color: var(--coral);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .section-heading h2 {
+            margin-top: 12px;
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            padding: 28px 23px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            transition: 0.25s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(23,72,61,0.07);
+        }
+
+        .step-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green-light);
+            border-radius: 15px;
+            font-size: 25px;
+        }
+
+        .step-card h3 {
+            margin-top: 19px;
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+        }
+
+        .step-card p {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* 10. BOTTOM CTA */
+
+        .bottom-cta {
+            max-width: 1100px;
+            margin: 75px auto;
+            padding: 45px 30px;
+            background: var(--green);
+            color: white;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .bottom-cta h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+        }
+
+        .bottom-cta p {
+            margin: 12px auto 22px;
+            max-width: 480px;
+            color: #D9E7DC;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .bottom-cta .btn {
+            background: var(--gold);
+            color: var(--green);
+        }
+
+        .bottom-cta .btn:hover {
+            background: #F2D68C;
+            transform: translateY(-3px);
+        }
+
+        /* 11. FOOTER */
+
+        .footer {
+            padding: 27px 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .footer-logo {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .footer p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* 12. RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding-top: 45px;
+            }
+
+            .hero-content {
+                max-width: 650px;
+                margin: auto;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 520px;
+                justify-self: center;
+            }
+
+            .steps-grid {
+                gap: 14px;
+            }
+
+            .bottom-cta {
+                margin: 55px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 38px 20px 55px;
+                gap: 35px;
+            }
+
+            .hero h1 {
+                font-size: 49px;
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .player-card {
+                padding: 21px;
+            }
+
+            .player-limit {
+                padding: 14px;
+            }
+
+            .how-section {
+                padding: 60px 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-card {
+                padding: 23px;
+            }
+
+            .join-form {
+                flex-direction: column;
+            }
+
+            .join-form .btn {
+                width: 100%;
+            }
+
+            .bottom-cta {
+                padding: 35px 22px;
+                margin: 45px 18px;
+            }
+
+            .bottom-cta h2 {
+                font-size: 27px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 9px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">💬</span>
+            Just Saying!
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#how-to-play">How to Play</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    YOUR FRIENDS ARE THE CONTENT
+                </div>
+
+                <h1>
+                    What..?<br>
+                    <span class="highlight">I'm Just Saying!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Gather your friends, exchange questionable insults
+                    and find out who's secretly the funniest person
+                    in the group.
+                    <strong>Nothing personal, obviously.</strong>
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button type="button" id="joinRandomRoomBtn" class="btn btn-primary">
+                        Join a random room →
+                    </button>
+
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span>
+                    let's have zero mercy!!
+                </div>
+
+            </div>
+
+            <!-- PLAYER SETUP -->
+
+            <div class="hero-visual" id="player-setup">
+
+                <form id="createRoomForm">
+
+                    <div class="player-card">
+
+                        <div class="card-heading">
+
+                            <h2>Who's playing today?</h2>
+
+                            <p>
+                                Choose your nickname and your game
+                                personality. Keep it classy. Or don't.
+                            </p>
+
+                        </div>
+
+                        <!-- NICKNAME -->
+
+                        <label for="playerName" class="form-label">
+                            YOUR NICKNAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="playerName"
+                            name="playerName"
+                            class="name-input"
+                            placeholder="Enter your name..."
+                            maxlength="16"
+                            minlength="2"
+                            required
+                        >
+
+                        <!-- EMOJI SELECTION -->
+
+                        <label class="form-label">
+                            PICK YOUR EMOJI
+                        </label>
+
+                        <div class="emoji-picker">
+
+                            <input type="radio" id="emoji1"
+                                name="playerEmoji" value="😎" checked>
+                            <label for="emoji1">😎</label>
+
+                            <input type="radio" id="emoji2"
+                                name="playerEmoji" value="🤡">
+                            <label for="emoji2">🤡</label>
+
+                            <input type="radio" id="emoji3"
+                                name="playerEmoji" value="🐸">
+                            <label for="emoji3">🐸</label>
+
+                            <input type="radio" id="emoji4"
+                                name="playerEmoji" value="🦆">
+                            <label for="emoji4">🦆</label>
+
+                            <input type="radio" id="emoji5"
+                                name="playerEmoji" value="🐼">
+                            <label for="emoji5">🐼</label>
+
+                            <input type="radio" id="emoji6"
+                                name="playerEmoji" value="👽">
+                            <label for="emoji6">👽</label>
+
+                            <input type="radio" id="emoji7"
+                                name="playerEmoji" value="🥸">
+                            <label for="emoji7">🥸</label>
+
+                            <input type="radio" id="emoji8"
+                                name="playerEmoji" value="💀">
+                            <label for="emoji8">💀</label>
+
+                        </div>
+
+                        <!-- PLAYER PREVIEW -->
+
+                        <div class="player-preview">
+
+                            <div class="preview-avatar" id="previewAvatar">
+                                😎
+                            </div>
+
+                            <div class="preview-info">
+                                <small>YOUR PLAYER PROFILE</small>
+                                <h3 id="previewName">Your Name</h3>
+                            </div>
+
+                            <span class="ready-label">READY</span>
+
+                        </div>
+
+                        <!-- CREATE ROOM -->
+
+                        <button type="submit"
+                            class="btn btn-primary create-button">
+                            Create Your Room →
+                        </button>
+
+                        <p class="card-footnote">
+                            Your game. Your nickname. Your rules.
+                        </p>
+
+                    </div>
+
+                </form>
+
+                <!-- PLAYER LIMIT -->
+
+                <div class="player-limit">
+
+                    <div class="limit-icon">👥</div>
+
+                    <div class="limit-text">
+                        <h3>4–20 PLAYERS</h3>
+                        <p>Gather your friends and start roasting.</p>
+                    </div>
+
+                    <div class="limit-badge">
+                        UP TO 20
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- JOIN ROOM -->
+
+        <section class="join-section" id="join-room">
+
+            <details>
+
+                <summary>
+                    Already have a room code? Join your friends.
+                </summary>
+
+                <form id="joinRoomForm" class="join-form">
+
+                    <input
+                        type="text"
+                        id="roomCodeInput"
+                        name="roomCode"
+                        placeholder="Enter your room code"
+                        maxlength="12"
+                        required
+                    >
+
+                    <button type="submit" class="btn btn-primary">
+                        Join Room →
+                    </button>
+
+                </form>
+
+            </details>
+
+        </section>
+
+        <!-- HOW TO PLAY -->
+
+        <section class="how-section" id="how-to-play">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">THREE SIMPLE STEPS</span>
+
+                    <h2>How does this chaos work?</h2>
+
+                    <p>
+                        No complicated rules. Just a room full of friends
+                        and questionable humour.
+                    </p>
+
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">👥</div>
+
+                        <h3>01. Get your crew</h3>
+
+                        <p>
+                            Create a private room, invite your friends
+                            and let everyone join with their own nickname.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="step-icon">🔥</div>
+
+                        <h3>02. Roast away</h3>
+
+                        <p>
+                            Take turns roasting the selected player.
+                            Be creative, be funny and keep it entertaining.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="step-icon">🏆</div>
+
+                        <h3>03. Claim the crown</h3>
+
+                        <p>
+                            Vote for the funniest roast, collect points
+                            and see who becomes the ultimate roast champion.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM CTA -->
+
+        <section class="bottom-cta" id="about">
+
+            <h2>Ready to ruin some friendships?</h2>
+
+            <p>
+                Gather your favourite people, prepare your best comebacks
+                and let the most unserious competition begin.
+            </p>
+
+            <a href="#player-setup" class="btn">
+                Let's Get Started →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            Just Saying!
+        </div>
+
+        <p>Nothing personal. Just funny. © 2026</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="api.js"></script>
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const nameInput = document.getElementById("playerName");
+
+        const emojiInputs = document.querySelectorAll(
+            'input[name="playerEmoji"]'
+        );
+
+        const previewName = document.getElementById("previewName");
+        const previewAvatar = document.getElementById("previewAvatar");
+
+        const createRoomForm = document.getElementById("createRoomForm");
+        const joinRoomForm = document.getElementById("joinRoomForm");
+        const roomCodeInput = document.getElementById("roomCodeInput");
+        const joinRandomRoomBtn = document.getElementById("joinRandomRoomBtn");
+        const createBtn = createRoomForm.querySelector('button[type="submit"]');
+        const joinBtn = joinRoomForm.querySelector('button[type="submit"]');
+
+        // 1. GET SELECTED EMOJI
+
+        function getSelectedEmoji() {
+            const selected = document.querySelector(
+                'input[name="playerEmoji"]:checked'
+            );
+            return selected ? selected.value : "😎";
+        }
+
+        // 2. UPDATE PLAYER PREVIEW
+
+        function updatePreview() {
+            const name = nameInput.value.trim();
+            previewName.textContent = name || "Your Name";
+            previewAvatar.textContent = getSelectedEmoji();
+        }
+
+        nameInput.addEventListener("input", updatePreview);
+
+        emojiInputs.forEach(function (input) {
+            input.addEventListener("change", updatePreview);
+        });
+
+        // 3. VALIDATE PLAYER INPUT
+
+        function getPlayerInput() {
+            const name = nameInput.value.trim();
+            const emoji = getSelectedEmoji();
+
+            if (name.length < 2) {
+                alert("Please enter a nickname with at least 2 characters.");
+                nameInput.focus();
+                return null;
+            }
+
+            if (name.length > 16) {
+                alert("Your nickname cannot exceed 16 characters.");
+                return null;
+            }
+
+            return { name, emoji };
+        }
+
+        function setBusy(button, busy, label) {
+            if (!button) return;
+            if (!button.dataset.originalText) {
+                button.dataset.originalText = button.textContent.trim();
+            }
+            button.disabled = busy;
+            button.textContent = busy ? label : button.dataset.originalText;
+        }
+
+        // 4. CREATE A NEW ROOM (BACKEND API)
+
+        createRoomForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const player = getPlayerInput();
+            if (!player) return;
+
+            setBusy(createBtn, true, "Creating Room...");
+
+            try {
+                const data = await JSApp.apiFetch("/api/rooms", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        hostName: player.name,
+                        emoji: player.emoji
+                    })
+                });
+
+                JSApp.saveSession({
+                    playerId: data.player.id,
+                    playerName: data.player.name,
+                    playerEmoji: data.player.emoji,
+                    roomCode: data.room.code,
+                    isHost: true
+                });
+
+                window.location.href =
+                    "lobby.html?roomCode=" +
+                    encodeURIComponent(data.room.code);
+            } catch (error) {
+                alert(error.message || "Could not create room. Please make sure the backend server is running.");
+                setBusy(createBtn, false);
+            }
+        });
+
+        // 5. JOIN A RANDOM ROOM (DIRECT TO GAME, NO LOBBY)
+
+        if (joinRandomRoomBtn) {
+            joinRandomRoomBtn.addEventListener("click", async function () {
+                const name = nameInput.value.trim();
+                const emoji = getSelectedEmoji();
+
+                if (name.length < 2) {
+                    const setupSection = document.getElementById("player-setup");
+                    if (setupSection) {
+                        setupSection.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                    setTimeout(() => {
+                        nameInput.focus();
+                        nameInput.reportValidity();
+                    }, 300);
+                    return;
+                }
+
+                if (name.length > 16) {
+                    alert("Your nickname cannot exceed 16 characters.");
+                    nameInput.focus();
+                    return;
+                }
+
+                setBusy(joinRandomRoomBtn, true, "Finding a room...");
+
+                try {
+                    const data = await JSApp.apiFetch("/api/rooms/random/join", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            playerName: name,
+                            emoji
+                        })
+                    });
+
+                    JSApp.saveSession({
+                        playerId: data.player.id,
+                        playerName: data.player.name,
+                        playerEmoji: data.player.emoji,
+                        roomCode: data.room.code,
+                        isHost: Boolean(data.player.isHost)
+                    });
+
+                    // Random matchmaking drops directly into game.html (no lobby!)
+                    window.location.href =
+                        "game.html?roomCode=" +
+                        encodeURIComponent(data.room.code);
+                } catch (error) {
+                    alert(error.message || "Could not join a random room.");
+                    setBusy(joinRandomRoomBtn, false);
+                }
+            });
+        }
+
+        // 6. JOIN AN EXISTING ROOM (BACKEND API)
+
+        joinRoomForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const roomCode = roomCodeInput.value.trim().toUpperCase();
+
+            if (!roomCode) {
+                alert("Please enter a valid room code.");
+                roomCodeInput.focus();
+                return;
+            }
+
+            const player = getPlayerInput();
+            if (!player) return;
+
+            setBusy(joinBtn, true, "Joining...");
+
+            try {
+                const data = await JSApp.apiFetch(
+                    "/api/rooms/" + encodeURIComponent(roomCode) + "/join",
+                    {
+                        method: "POST",
+                        body: JSON.stringify({
+                            playerName: player.name,
+                            emoji: player.emoji
+                        })
+                    }
+                );
+
+                JSApp.saveSession({
+                    playerId: data.player.id,
+                    playerName: data.player.name,
+                    playerEmoji: data.player.emoji,
+                    roomCode: data.room.code,
+                    isHost: Boolean(data.player.isHost)
+                });
+
+                window.location.href =
+                    "lobby.html?roomCode=" +
+                    encodeURIComponent(data.room.code);
+            } catch (error) {
+                alert(error.message || "Could not join room.");
+                setBusy(joinBtn, false);
+            }
+        });
+
+        // 6. INITIAL PREVIEW (restore previous name/emoji if available)
+
+        const previousSession = JSApp.getSession();
+        if (previousSession && previousSession.playerName && !nameInput.value) {
+            nameInput.value = previousSession.playerName;
+        }
+        if (previousSession && previousSession.playerEmoji) {
+            const match = Array.from(emojiInputs).find(
+                (el) => el.value === previousSession.playerEmoji
+            );
+            if (match) match.checked = true;
+        }
+        updatePreview();
+
+    });
+
+    </script>
+
+</body>
+</html>

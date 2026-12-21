@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Results | Just Saying!</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #e8f2f8;
+            --white: #FFFCF7;
+            --green: #432355;
+            --green-light: #D9E7DC;
+            --coral: #e5534b;
+            --gold: #E9C46A;
+            --text: #4d215d;
+            --muted: #81766C;
+            --border: #E9DED1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .round-badge {
+            background: var(--green-light);
+            color: var(--green);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: min(1000px, 91%);
+            margin: 45px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--coral);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .heading h1 {
+            color: var(--green);
+            font-size: clamp(34px, 5vw, 48px);
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* RESULT SUMMARY */
+
+        .summary {
+            background: var(--green);
+            color: white;
+            border-radius: 24px;
+            padding: 28px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .summary-icon {
+            font-size: 37px;
+            margin-bottom: 10px;
+        }
+
+        .summary h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .summary p {
+            color: #eadfec;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* POINT RULES */
+
+        .points-section {
+            margin-bottom: 38px;
+        }
+
+        .section-title {
+            color: var(--green);
+            font-size: 22px;
+            margin-bottom: 17px;
+        }
+
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .point-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .point-card .medal {
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .point-card h3 {
+            color: var(--green);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .point-card strong {
+            color: var(--coral);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 27px;
+        }
+
+        .point-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* PODIUM */
+
+        .podium-section {
+            margin-bottom: 40px;
+        }
+
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            align-items: end;
+        }
+
+        .podium-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 14px;
+            text-align: center;
+            min-width: 0;
+            position: relative;
+        }
+
+        .podium-card.first {
+            background: var(--green);
+            color: white;
+            padding-top: 32px;
+            border: none;
+        }
+
+        .podium-card.second {
+            border-top: 5px solid #A7B4C2;
+        }
+
+        .podium-card.third {
+            border-top: 5px solid #C58A63;
+        }
+
+        .podium-medal {
+            font-size: 39px;
+            margin-bottom: 9px;
+        }
+
+        .position-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 10px;
+        }
+
+        .first .position-label {
+            color: var(--gold);
+        }
+
+        .podium-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            margin-bottom: 9px;
+        }
+
+        .podium-votes {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .first .podium-votes {
+            color: #eadfec;
+        }
+
+        .podium-points {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 14px;
+            border-radius: 25px;
+            background: var(--gold);
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .podium-roast {
+            margin-top: 13px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .first .podium-roast {
+            border-color: rgba(255,255,255,0.2);
+            color: #eadfec;
+        }
+
+        .tie-note {
+            display: none;
+            margin-top: 15px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* FULL RANKING TABLE */
+
+        .ranking-section {
+            margin-bottom: 35px;
+        }
+
+        .ranking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .ranking-header h2 {
+            color: var(--green);
+            font-size: 22px;
+        }
+
+        .vote-total {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 8px 13px;
+            border-radius: 25px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .ranking-table th {
+            background: var(--green);
+            color: white;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .ranking-table td {
+            padding: 16px 13px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .ranking-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ranking-table tr.top-player {
+            background: #F7F0D9;
+        }
+
+        .rank-number {
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .player-name {
+            font-weight: 700;
+        }
+
+        .points-value {
+            color: var(--coral);
+            font-weight: 800;
+        }
+
+        .position-pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: var(--white);
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-state .emoji {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--green);
+            border: 1px solid var(--border);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .points-grid {
+                gap: 8px;
+            }
+
+            .point-card {
+                padding: 16px 7px;
+            }
+
+            .point-card strong {
+                font-size: 22px;
+            }
+
+            .podium {
+                grid-template-columns: 1fr;
+                align-items: stretch;
+            }
+
+            .podium-card.first {
+                order: -1;
+            }
+
+            .ranking-table th,
+            .ranking-table td {
+                padding: 12px 7px;
+                font-size: 11px;
+            }
+
+            .ranking-table th {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Just Saying<span>!</span></div>
+        <div class="round-badge" id="roundBadge">ROUND 1 RESULTS</div>
+    </nav>
+
+    <main class="container">
+
+        <!-- HEADING -->
+        <header class="heading">
+            <div class="eyebrow">The final verdict</div>
+            <h1>And the Winner Is... 🏆</h1>
+            <p>Every vote counts. Every roast has its moment.</p>
+        </header>
+
+        <!-- SUMMARY -->
+        <section class="summary">
+            <div class="summary-icon">🎉</div>
+            <h2>Round Results Are In!</h2>
+            <p>
+                The votes have been counted and the rankings are official.
+                Check out who made it to the top!
+            </p>
+        </section>
+
+        <!-- POINT SYSTEM -->
+        <section class="points-section">
+            <h2 class="section-title">🏅 Points System</h2>
+
+            <div class="points-grid">
+                <div class="point-card">
+                    <div class="medal">🥇</div>
+                    <h3>1st Place</h3>
+                    <strong>100</strong>
+                    <p>Points</p>
+                </div>
+
+                <div class="point-card">
+                    <div class="medal">🥈</div>
+                    <h3>2nd Place</h3>
+                    <strong>50</strong>
+                    <p>Points</p>
+                </div>
+
+                <div class="point-card">
+                    <div class="medal">🥉</div>
+                    <h3>3rd Place</h3>
+                    <strong>25</strong>
+                    <p>Points</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PODIUM -->
+        <section class="podium-section" id="podiumSection" hidden>
+            <h2 class="section-title">🎖️ Winners Podium</h2>
+            <div class="podium" id="podium"></div>
+            <p class="tie-note" id="tieNote">
+                Players with equal votes share the same position and points.
+            </p>
+        </section>
+
+        <!-- COMPLETE RANKINGS -->
+        <section class="ranking-section" id="rankingSection" hidden>
+            <div class="ranking-header">
+                <h2>📊 Complete Rankings</h2>
+                <span class="vote-total" id="voteTotal">0 votes</span>
+            </div>
+
+            <div style="overflow-x:auto; border-radius:18px;">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PLAYER</th>
+                            <th>VOTES</th>
+                            <th>POINTS</th>
+                            <th>POSITION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rankingBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section class="empty-state" id="emptyState" hidden>
+            <div class="emoji">🗳️</div>
+            <h3>Results are not available yet!</h3>
+            <p>
+                Once the players finish voting, their rankings and points
+                will appear here.
+            </p>
+        </section>
+
+        <!-- BUTTONS -->
+        <div class="actions">
+            <button class="btn btn-secondary" onclick="goToLobby()">
+                ← Back to Lobby
+            </button>
+
+            <button class="btn btn-primary" id="nextRoundButton" onclick="nextRound()">
+                Next Round →
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Nothing personal. Just funny. 💜
+    </footer>
+
+    <script src="api.js"></script>
+    <script>
+        /*
+         * RESULTS PAGE — Connected to Express + Socket.IO backend
+         */
+
+        const podiumSection = document.getElementById("podiumSection");
+        const rankingSection = document.getElementById("rankingSection");
+        const emptyState = document.getElementById("emptyState");
+        const nextRoundButton = document.getElementById("nextRoundButton");
+        const roundBadge = document.getElementById("roundBadge");
+        const summaryHeading = document.querySelector(".summary h2");
+        const summaryText = document.querySelector(".summary p");
+
+        let socket = null;
+        let room = null;
+        let resultsData = null;
+        let session = JSApp.getSession();
+
+        function isHost() {
+            if (!room || !session) return false;
+            const me = room.players.find((p) => p.id === session.playerId);
+            return Boolean(me && me.isHost);
+        }
+
+        function getMedal(rank) {
+            if (rank === 1) return "🥇";
+            if (rank === 2) return "🥈";
+            if (rank === 3) return "🥉";
+            return "🏅";
+        }
+
+        function positionText(rank) {
+            if (rank === 1) return "1st Place";
+            if (rank === 2) return "2nd Place";
+            if (rank === 3) return "3rd Place";
+            return rank + "th Place";
+        }
+
+        function renderPodium(items, mode) {
+            const podium = document.getElementById("podium");
+            podium.innerHTML = "";
+
+            const winners = items.filter((item) => item.rank <= 3);
+
+            winners.forEach((player) => {
+                const card = document.createElement("div");
+                card.className = "podium-card";
+
+                if (player.rank === 1) card.classList.add("first");
+                if (player.rank === 2) card.classList.add("second");
+                if (player.rank === 3) card.classList.add("third");
+
+                const medal = document.createElement("div");
+                medal.className = "podium-medal";
+                medal.textContent = getMedal(player.rank);
+
+                const position = document.createElement("div");
+                position.className = "position-label";
+                position.textContent = positionText(player.rank);
+
+                const name = document.createElement("div");
+                name.className = "podium-name";
+                name.textContent = (player.emoji || "😎") + " " + player.name;
+
+                const votes = document.createElement("div");
+                votes.className = "podium-votes";
+                votes.textContent =
+                    mode === "final"
+                        ? "Total Score"
+                        : player.votes + (player.votes === 1 ? " vote" : " votes");
+
+                const points = document.createElement("div");
+                points.className = "podium-points";
+                points.textContent =
+                    mode === "final"
+                        ? player.points + " pts"
+                        : "+" + player.points + " points";
+
+                card.append(medal, position, name, votes, points);
+
+                if (player.answer) {
+                    const roastText = document.createElement("div");
+                    roastText.className = "podium-roast";
+                    roastText.textContent = player.answer;
+                    card.appendChild(roastText);
+                }
+
+                podium.appendChild(card);
+            });
+
+            const hasTie = items.some(
+                (player, index) => index > 0 && player.rank === items[index - 1].rank
+            );
+
+            document.getElementById("tieNote").style.display = hasTie ? "block" : "none";
+            podiumSection.hidden = winners.length === 0;
+        }
+
+        function renderRankingTable(items, mode) {
+            const body = document.getElementById("rankingBody");
+            body.innerHTML = "";
+
+            items.forEach((player) => {
+                const row = document.createElement("tr");
+                if (player.rank === 1) row.className = "top-player";
+
+                const values = [
+                    { text: getMedal(player.rank) + " " + player.rank, className: "rank-number" },
+                    { text: (player.emoji || "😎") + " " + player.name, className: "player-name" },
+                    { text: mode === "final" ? "-" : String(player.votes), className: "" },
+                    {
+                        text: mode === "final" ? player.points + " pts" : "+" + player.points,
+                        className: "points-value"
+                    }
+                ];
+
+                values.forEach((value) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value.text;
+                    cell.className = value.className;
+                    row.appendChild(cell);
+                });
+
+                const positionCell = document.createElement("td");
+                const pill = document.createElement("span");
+                pill.className = "position-pill";
+                pill.textContent = positionText(player.rank);
+                positionCell.appendChild(pill);
+                row.appendChild(positionCell);
+
+                body.appendChild(row);
+            });
+
+            if (mode === "final") {
+                const roundsCount = (resultsData && Array.isArray(resultsData.history))
+                    ? resultsData.history.length
+                    : 0;
+                document.getElementById("voteTotal").textContent =
+                    roundsCount + (roundsCount === 1 ? " round played" : " rounds played");
+            } else {
+                const totalVotes = items.reduce((sum, p) => sum + (Number(p.votes) || 0), 0);
+                document.getElementById("voteTotal").textContent =
+                    totalVotes + (totalVotes === 1 ? " vote counted" : " votes counted");
+            }
+
+            rankingSection.hidden = items.length === 0;
+        }
+
+        function showEmptyState() {
+            emptyState.hidden = false;
+            podiumSection.hidden = true;
+            rankingSection.hidden = true;
+            nextRoundButton.hidden = true;
+        }
+
+        function renderResults() {
+            if (!resultsData) {
+                showEmptyState();
+                return;
+            }
+
+            const status = room ? room.status : resultsData.status;
+            const currentRound = Number(resultsData.currentRound || 1);
+            const totalRounds = Number(resultsData.totalRounds || 5);
+            const isFinished = status === "finished";
+
+            if (isFinished) {
+                roundBadge.textContent = "FINAL RESULTS";
+                summaryHeading.textContent = "Game Over — Final Standings!";
+                summaryText.textContent =
+                    "All rounds are complete! Here is the official final leaderboard.";
+
+                const finalItems = (resultsData.leaderboard || []).map((entry) => ({
+                    rank: entry.rank,
+                    name: entry.name,
+                    emoji: entry.emoji || "😎",
+                    votes: 0,
+                    points: Number(entry.score) || 0,
+                    answer: ""
+                }));
+
+                if (!finalItems.length) {
+                    showEmptyState();
+                    return;
+                }
+
+                emptyState.hidden = true;
+                renderPodium(finalItems, "final");
+                renderRankingTable(finalItems, "final");
+
+                nextRoundButton.hidden = false;
+                if (isHost()) {
+                    nextRoundButton.disabled = false;
+                    nextRoundButton.textContent = "Play Again ↺";
+                } else {
+                    nextRoundButton.disabled = true;
+                    nextRoundButton.textContent = "Waiting for Host...";
+                }
+            } else {
+                roundBadge.textContent = "ROUND " + currentRound + " / " + totalRounds + " RESULTS";
+                summaryHeading.textContent = "Round Results Are In!";
+                const roundTarget = resultsData.lastRoundResult?.target;
+                summaryText.textContent = roundTarget
+                    ? `Target: ${roundTarget.emoji || "🎯"} ${roundTarget.name}${roundTarget.category ? " (" + roundTarget.category + ")" : ""}. The votes have been counted and the rankings are official!`
+                    : "The votes have been counted and the rankings are official. Check out who made it to the top!";
+
+                const roundEntries = (resultsData.lastRoundResult?.results || []).map((entry) => ({
+                    rank: entry.rank,
+                    name: entry.playerName,
+                    emoji: entry.playerEmoji || "😎",
+                    votes: Number(entry.votes) || 0,
+                    points: Number(entry.points) || 0,
+                    answer: entry.answer || ""
+                }));
+
+                if (!roundEntries.length) {
+                    showEmptyState();
+                    return;
+                }
+
+                emptyState.hidden = true;
+                renderPodium(roundEntries, "round");
+                renderRankingTable(roundEntries, "round");
+
+                nextRoundButton.hidden = false;
+                if (isHost()) {
+                    nextRoundButton.disabled = false;
+                    nextRoundButton.textContent =
+                        currentRound >= totalRounds ? "Finish Game →" : "Next Round →";
+                } else {
+                    nextRoundButton.disabled = true;
+                    nextRoundButton.textContent = "Waiting for Host...";
+                }
+            }
+        }
+
+        async function goToLobby() {
+            const roomCode = (room && room.code) || JSApp.getRoomCodeFromUrl() || session?.roomCode;
+            if (!socket || !roomCode) {
+                window.location.href = "index.html";
+                return;
+            }
+            if (isHost()) {
+                const res = await JSApp.emitAck(socket, "game:restart");
+                if (!res.ok) {
+                    alert(res.error || "Could not return to lobby.");
+                }
+                return;
+            }
+            // Non-hosts cannot reset an active/finished room back to waiting;
+            // leave cleanly so they don't hit a results -> lobby -> game redirect loop.
+            const status = room ? room.status : resultsData?.status;
+            if (status && status !== "waiting") {
+                const leave = confirm(
+                    "Only the host can bring everyone back to the lobby. Leave this room and return home?"
+                );
+                if (!leave) return;
+                await JSApp.emitAck(socket, "room:leave");
+                JSApp.clearSession();
+                window.location.href = "index.html";
+                return;
+            }
+            window.location.href = "lobby.html?roomCode=" + encodeURIComponent(roomCode);
+        }
+
+        async function nextRound() {
+            if (!socket || !isHost()) return;
+            const status = room ? room.status : resultsData?.status;
+
+            nextRoundButton.disabled = true;
+            if (status === "finished") {
+                const res = await JSApp.emitAck(socket, "game:restart");
+                if (!res.ok) {
+                    nextRoundButton.disabled = false;
+                    alert(res.error || "Could not restart the game.");
+                }
+                return;
+            }
+
+            const res = await JSApp.emitAck(socket, "game:nextRound");
+            if (!res.ok) {
+                nextRoundButton.disabled = false;
+                alert(res.error || "Could not start the next round.");
+            }
+        }
+
+        async function init() {
+            const roomCode =
+                JSApp.getRoomCodeFromUrl() || (session && session.roomCode);
+
+            if (!roomCode) {
+                showEmptyState();
+                return;
+            }
+
+            try {
+                resultsData = await JSApp.apiFetch(
+                    "/api/rooms/" + encodeURIComponent(roomCode) + "/results"
+                );
+            } catch (_err) {
+                showEmptyState();
+                return;
+            }
+
+            renderResults();
+
+            if (!session || !session.playerId) return;
+
+            try {
+                socket = await JSApp.connectSocket();
+            } catch (_err) {
+                return;
+            }
+
+            const join = async () => {
+                const res = await JSApp.emitAck(socket, "room:join", {
+                    roomCode,
+                    playerId: session.playerId,
+                    playerName: session.playerName,
+                    emoji: session.playerEmoji
+                });
+                if (res.ok) {
+                    room = res.room;
+                    resultsData = {
+                        ...resultsData,
+                        status: room.status,
+                        leaderboard: room.game?.leaderboard || resultsData.leaderboard,
+                        lastRoundResult: room.game?.lastRoundResult || resultsData.lastRoundResult,
+                        currentRound: room.game?.currentRound || resultsData.currentRound,
+                        totalRounds: room.game?.totalRounds || resultsData.totalRounds
+                    };
+                    renderResults();
+                }
+            };
+
+            socket.on("room:updated", async (updated) => {
+                room = updated;
+                if (room.status === "waiting") {
+                    window.location.href = (room.isRandomRoom ? "game.html" : "lobby.html") + "?roomCode=" + encodeURIComponent(room.code);
+                    return;
+                }
+                if (room.status === "choosing" || room.status === "answering" || room.status === "voting") {
+                    window.location.href = "game.html?roomCode=" + encodeURIComponent(room.code);
+                    return;
+                }
+                try {
+                    resultsData = await JSApp.apiFetch(
+                        "/api/rooms/" + encodeURIComponent(room.code) + "/results"
+                    );
+                } catch (_err) {}
+                renderResults();
+            });
+
+            socket.on("game:restarted", () => {
+                window.location.href = "lobby.html?roomCode=" + encodeURIComponent(roomCode);
+            });
+
+            socket.on("connect", () => {
+                if (room) join();
+            });
+
+            await join();
+        }
+
+        window.goToLobby = goToLobby;
+        window.nextRound = nextRound;
+        init();
+    </script>
+
+</body>
+</html>

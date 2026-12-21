@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Saying! | Live Roast Battle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #e8f2f8;
+            --white: #FFFCF7;
+            --green: #432355;
+            --green-light: #D9E7DC;
+            --coral: #e5534b;
+            --gold: #E9C46A;
+            --text: #4d215d;
+            --muted: #81766C;
+            --border: #E9DED1;
+            --shadow: 0 12px 35px rgba(67, 35, 85, 0.09);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .navbar {
+            min-height: 76px;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--green);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .game-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--green-light);
+            color: var(--green);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4B9B69;
+            border-radius: 50%;
+        }
+
+        .round-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .game-container {
+            max-width: 1180px;
+            margin: 42px auto;
+            padding: 0 25px 50px;
+        }
+
+        .game-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--coral);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .game-heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 43px);
+            color: var(--green);
+            letter-spacing: -1.5px;
+            margin-bottom: 9px;
+        }
+
+        .game-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .room-label {
+            margin-top: 8px;
+            font-size: 11px !important;
+        }
+
+        .timer-card {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            background: var(--green);
+            color: var(--white);
+            padding: 22px 25px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+        }
+
+        .timer-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 7px;
+        }
+
+        .timer-info h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+        }
+
+        .timer {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 35px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .target-card {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .target-tag {
+            display: inline-block;
+            background: #FCE5E2;
+            color: var(--coral);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+
+        .target-avatar {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: var(--green-light);
+            border: 3px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+        }
+
+        .target-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .target-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            color: var(--green);
+        }
+
+        .small-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hint {
+            background: var(--cream);
+            border-left: 4px solid var(--coral);
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .roast-input {
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+            padding: 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 13px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .roast-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(67, 35, 85, 0.08);
+        }
+
+        .input-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 9px;
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 11px;
+            padding: 12px 18px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: white;
+            box-shadow: 0 5px 14px rgba(229, 83, 75, 0.18);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #CB443D;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #57306D;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--green);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-light);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .full-btn {
+            width: 100%;
+        }
+
+        .phase-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .final-roasts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .final-roast-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: white;
+        }
+
+        .final-roast-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .roast-author {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .vote-btn {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .vote-btn.selected {
+            background: var(--green);
+            color: white;
+        }
+
+        .empty-roasts {
+            text-align: center;
+            padding: 22px 12px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            background: #F8F5F9;
+            border-radius: 12px;
+        }
+
+        .players-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .player {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .player-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            background: var(--green-light);
+            flex-shrink: 0;
+        }
+
+        .player-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .player-details h3 {
+            font-size: 13px;
+            color: var(--green);
+            margin-bottom: 3px;
+        }
+
+        .player-details p {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .player-status {
+            font-size: 9px;
+            font-weight: 800;
+            color: #4B9B69;
+        }
+
+        .player-status.waiting {
+            color: var(--coral);
+        }
+
+        .sidebar-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 18px 0;
+        }
+
+        .rules-card {
+            background: var(--green-light);
+            border-radius: 13px;
+            padding: 16px;
+        }
+
+        .rules-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--green);
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .rules-card ul {
+            padding-left: 17px;
+        }
+
+        .rules-card li {
+            color: var(--text);
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+        .notice {
+            display: none;
+            padding: 11px 13px;
+            margin-top: 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.5;
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .notice.show {
+            display: block;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer-note span {
+            color: var(--coral);
+            font-weight: 800;
+        }
+
+        /* RANDOM ROOM WAITING & SKRIBBL-STYLE TARGET CHOOSER */
+        .chooser-card {
+            max-width: 780px;
+            margin: 0 auto 25px;
+            background: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .chooser-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .choice-option {
+            background: #FAF6FC;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choice-option:hover {
+            border-color: var(--coral);
+            box-shadow: 0 8px 20px rgba(67, 35, 85, 0.08);
+        }
+
+        .choice-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--green-light);
+            color: var(--green);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .choice-badge.public {
+            background: #FCE5E2;
+            color: var(--coral);
+        }
+
+        .figure-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .figure-emoji {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .figure-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--green);
+            font-size: 17px;
+            margin-bottom: 2px;
+        }
+
+        .figure-info p {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .chat-player-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .player-pick-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 25px;
+            border: 1.5px solid var(--border);
+            background: white;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .player-pick-btn:hover:not(:disabled) {
+            border-color: var(--green);
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 800px) {
+            .game-grid,
+            .chooser-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .game-status {
+                font-size: 9px;
+                padding: 8px 10px;
+            }
+
+            .round-label {
+                display: none;
+            }
+
+            .game-container {
+                margin-top: 28px;
+                padding: 0 14px 35px;
+            }
+
+            .timer-card {
+                padding: 17px;
+            }
+
+            .timer {
+                font-size: 28px;
+            }
+
+            .timer-info h2 {
+                font-size: 17px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .game-controls .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Just Saying<span>!</span></a>
+
+        <div class="game-status">
+            <span class="status-dot"></span>
+            GAME LIVE
+        </div>
+
+        <div class="round-label" id="roundLabel">ROUND 1 / 5</div>
+    </header>
+
+    <main class="game-container">
+
+        <section class="game-heading">
+            <div class="eyebrow">THE ROAST BATTLE IS ON</div>
+            <h1>Let the chaos begin.</h1>
+            <p>Nothing personal. Just funny.</p>
+            <p class="room-label">Room code: <strong id="roomCodeLabel">------</strong></p>
+        </section>
+
+        <section class="timer-card">
+            <div class="timer-info">
+                <p id="timerCaption">ROAST ROUND</p>
+                <h2 id="phaseTitle">Submit your best roast.</h2>
+            </div>
+            <div class="timer" id="timerDisplay">01:00</div>
+        </section>
+
+        <section class="chooser-card hidden" id="randomWaitingCard">
+            <div class="target-tag">🎲 RANDOM ROOM</div>
+            <h2 style="font-family:'Space Grotesk',sans-serif;color:var(--green);font-size:24px;margin-bottom:8px;">
+                Waiting for players to join...
+            </h2>
+            <p style="color:var(--muted);font-size:13px;line-height:1.6;" id="randomWaitingText">
+                You're in! The game will start automatically as soon as another random player joins.
+            </p>
+        </section>
+
+        <section class="chooser-card hidden" id="chooserCard">
+            <div class="target-tag">🎲 YOUR TURN TO CHOOSE</div>
+            <h2 id="chooserTitle" style="font-family:'Space Grotesk',sans-serif;color:var(--green);font-size:24px;margin-bottom:6px;">
+                Pick who gets roasted this round!
+            </h2>
+            <p id="chooserSubtitle" style="color:var(--muted);font-size:13px;">
+                Choose between a random public figure or someone from the chat.
+            </p>
+
+            <div class="chooser-grid" id="chooserOptionsGrid">
+                <div class="choice-option">
+                    <span class="choice-badge public">OPTION 1 · PUBLIC FIGURE</span>
+                    <div class="figure-preview">
+                        <div class="figure-emoji" id="optionFigureEmoji">🌍</div>
+                        <div class="figure-info">
+                            <h3 id="optionFigureName">Loading...</h3>
+                            <p id="optionFigureCategory">Celebrity</p>
+                        </div>
+                    </div>
+                    <p style="font-size:11px;color:var(--muted);line-height:1.5;">
+                        Everyone in the chat roasts this celebrity — no one sits out!
+                    </p>
+                    <button type="button" class="btn btn-primary full-btn" id="choosePublicFigureBtn">
+                        Roast This Public Figure 🔥
+                    </button>
+                </div>
+
+                <div class="choice-option">
+                    <span class="choice-badge">OPTION 2 · FROM THE CHAT</span>
+                    <p style="font-size:12px;color:var(--text);font-weight:600;">
+                        Pick anyone in the room to be roasted:
+                    </p>
+                    <div class="chat-player-picker" id="chatPlayerPicker"></div>
+                </div>
+            </div>
+
+            <div class="notice" id="chooserNotice"></div>
+        </section>
+
+        <section class="target-card" id="targetCard">
+            <div class="target-tag" id="targetTag">🎯 THE ROAST TARGET</div>
+            <div class="target-avatar" id="targetEmoji">🎯</div>
+            <h2 id="targetName">Waiting for players</h2>
+            <p id="targetDescription">Today's main character. Unfortunately.</p>
+        </section>
+
+        <!-- ROAST SUBMISSION AND VOTING SIDE BY SIDE -->
+        <section class="game-grid" id="gameGrid">
+
+            <!-- LEFT: SUBMIT ROAST -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h2>🔥 Submit Your Roast</h2>
+                    <span class="small-label">YOUR ENTRY</span>
+                </div>
+
+                <div class="hint">
+                    Write your funniest roast for the current target.
+                    Keep it clever, original and playful. Only your final submission
+                    will appear in the voting section.
+                </div>
+
+                <textarea class="roast-input" id="finalRoastInput" placeholder="Write your best roast here..."
+                    maxlength="280"></textarea>
+
+                <div class="input-footer">
+                    <span>Make it clever. Keep it playful.</span>
+                    <span id="roastCounter">0 / 280</span>
+                </div>
+
+                <button type="button" class="btn btn-primary full-btn" id="submitFinalRoast">
+                    Submit Roast 🔥
+                </button>
+
+                <div class="notice" id="roastNotice"></div>
+
+            </section>
+
+            <!-- RIGHT: VOTING -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h2>🗳️ Vote for a Roast</h2>
+                    <span class="phase-tag" id="votingStatus">ROAST PHASE</span>
+                </div>
+
+                <div class="hint" id="votingHint">
+                    Submitted roasts will appear here.
+                    Voting opens when the roast timer ends.
+                </div>
+
+                <div class="final-roasts" id="finalRoastsList">
+                    <div class="empty-roasts">
+                        No roasts submitted yet.<br>
+                        Be the first to submit one!
+                    </div>
+                </div>
+
+                <div class="notice" id="voteNotice"></div>
+
+            </section>
+
+        </section>
+
+        <!-- PLAYER LIST AND RULES -->
+        <section class="panel" style="margin-top:22px;">
+
+            <div class="panel-heading">
+                <h2>👥 Who's Playing?</h2>
+                <span class="small-label" id="playerCount">0 PLAYERS</span>
+            </div>
+
+            <div class="players-list" id="playersList">
+                <div class="empty-roasts">
+                    Player details will load from your lobby.
+                </div>
+            </div>
+
+        </section>
+
+        <section class="game-controls">
+            <button type="button" class="btn btn-secondary" id="startVotingBtn" style="display:none;">
+                Start Voting →
+            </button>
+            <button type="button" class="btn btn-secondary" id="finishRoundBtn" style="display:none;">
+                Finish Round
+            </button>
+            <button type="button" class="btn btn-outline" id="viewResultsBtn" style="display:none;">
+                View Full Podium
+            </button>
+            <button type="button" class="btn btn-outline" id="backLobbyBtn">
+                ← Back to Lobby
+            </button>
+        </section>
+
+        <footer class="footer-note">
+            Made for laughs, not grudges. <span>Just Saying!</span> 💬
+        </footer>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script>
+        /* =========================================
+           JUST SAYING! - REAL-TIME LIVE ROAST BATTLE
+           Synced with Express + Socket.IO backend
+        ========================================= */
+
+        const escapeHTML = JSApp.escapeHTML;
+        const roastInput = document.getElementById("finalRoastInput");
+        const roastCounter = document.getElementById("roastCounter");
+        const submitRoastButton = document.getElementById("submitFinalRoast");
+        const startVotingBtn = document.getElementById("startVotingBtn");
+        const finishRoundBtn = document.getElementById("finishRoundBtn");
+        const viewResultsBtn = document.getElementById("viewResultsBtn");
+        const backLobbyBtn = document.getElementById("backLobbyBtn");
+        const randomWaitingCard = document.getElementById("randomWaitingCard");
+        const randomWaitingText = document.getElementById("randomWaitingText");
+        const chooserCard = document.getElementById("chooserCard");
+        const chooserOptionsGrid = document.getElementById("chooserOptionsGrid");
+        const choosePublicFigureBtn = document.getElementById("choosePublicFigureBtn");
+        const chatPlayerPicker = document.getElementById("chatPlayerPicker");
+        const targetCard = document.getElementById("targetCard");
+        const targetTag = document.getElementById("targetTag");
+        const gameGrid = document.getElementById("gameGrid");
+
+        let socket = null;
+        let room = null;
+        let session = JSApp.getSession();
+        let selectedTargetId = null;
+        let timerInterval = null;
+        let lastPhaseKey = null;
+        let isSubmittingRoast = false;
+        let isSubmittingVote = false;
+        let isChoosingTarget = false;
+
+        function showNotice(id, message) {
+            const notice = document.getElementById(id);
+            if (!notice) return;
+            notice.textContent = message;
+            notice.classList.add("show");
+        }
+
+        function clearNotice(id) {
+            const notice = document.getElementById(id);
+            if (!notice) return;
+            notice.innerHTML = "";
+            notice.classList.remove("show");
+        }
+
+        function getMe() {
+            if (!room || !session) return null;
+            return room.players.find((p) => p.id === session.playerId) || null;
+        }
+
+        function isHost() {
+            const me = getMe();
+            return Boolean(me && me.isHost);
+        }
+
+        function isTargetRestricted() {
+            if (!room || !room.game || !session) return false;
+            const target = room.game.currentTarget;
+            return Boolean(
+                target &&
+                    target.type === "player" &&
+                    target.id === session.playerId &&
+                    room.players.length > 2
+            );
+        }
+
+        function isChooser() {
+            if (!room || !room.game || !session) return false;
+            return Boolean(
+                room.game.currentChooser &&
+                    room.game.currentChooser.id === session.playerId
+            );
+        }
+
+        function renderChooserCard() {
+            const g = room.game;
+            const chooser = g.currentChooser;
+            const amChooser = isChooser();
+
+            chooserCard.classList.remove("hidden");
+            clearNotice("chooserNotice");
+
+            if (amChooser) {
+                document.getElementById("chooserTitle").textContent =
+                    "Pick who gets roasted this round!";
+                document.getElementById("chooserSubtitle").textContent =
+                    "Choose Option 1 (random public figure) or Option 2 (someone from the chat).";
+                chooserOptionsGrid.classList.remove("hidden");
+
+                const fig = g.chooserOptions?.publicFigure;
+                if (fig) {
+                    document.getElementById("optionFigureEmoji").textContent = fig.emoji || "🌍";
+                    document.getElementById("optionFigureName").textContent = fig.name || "Mystery Celebrity";
+                    document.getElementById("optionFigureCategory").textContent = fig.category || "Public Figure";
+                    choosePublicFigureBtn.disabled = isChoosingTarget;
+                } else {
+                    document.getElementById("optionFigureName").textContent = "Random Public Figure";
+                    document.getElementById("optionFigureCategory").textContent = "Public Figure";
+                    choosePublicFigureBtn.disabled = isChoosingTarget;
+                }
+
+                chatPlayerPicker.innerHTML = "";
+                room.players.forEach((p) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "player-pick-btn";
+                    btn.disabled = isChoosingTarget;
+                    btn.textContent = `${p.emoji || "😎"} ${p.name}${session && p.id === session.playerId ? " (You)" : ""}`;
+                    btn.addEventListener("click", () => selectTargetChoice("player", p.id));
+                    chatPlayerPicker.appendChild(btn);
+                });
+            } else {
+                const name = chooser ? `${chooser.emoji || "😎"} ${chooser.name}` : "A random player";
+                document.getElementById("chooserTitle").textContent =
+                    `${name} is choosing the target...`;
+                document.getElementById("chooserSubtitle").textContent =
+                    "They get a random public figure or someone from the chat. Get ready!";
+                chooserOptionsGrid.classList.add("hidden");
+            }
+        }
+
+        async function selectTargetChoice(choiceType, targetPlayerId) {
+            if (!socket || !room || isChoosingTarget) return;
+            isChoosingTarget = true;
+            choosePublicFigureBtn.disabled = true;
+            chatPlayerPicker.querySelectorAll("button").forEach((b) => {
+                b.disabled = true;
+            });
+
+            const res = await JSApp.emitAck(socket, "game:selectTarget", {
+                choiceType,
+                targetPlayerId: targetPlayerId || null,
+            });
+
+            isChoosingTarget = false;
+            if (!res.ok) {
+                showNotice("chooserNotice", res.error || "Could not lock in your choice.");
+                renderChooserCard();
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function startCountdown(phaseEndsAt) {
+            stopTimer();
+            const timerEl = document.getElementById("timerDisplay");
+            if (!phaseEndsAt) {
+                timerEl.textContent = "--:--";
+                return;
+            }
+
+            const tick = () => {
+                const remaining = Math.max(0, Math.ceil((phaseEndsAt - Date.now()) / 1000));
+                const minutes = Math.floor(remaining / 60);
+                const seconds = remaining % 60;
+                timerEl.textContent =
+                    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+                if (remaining <= 0) {
+                    stopTimer();
+                }
+            };
+
+            tick();
+            timerInterval = setInterval(tick, 500);
+        }
+
+        function renderTarget() {
+            const target = room?.game?.currentTarget;
+            if (target && target.type === "public_figure") {
+                targetTag.textContent = `🌍 PUBLIC FIGURE · ${(target.category || "CELEBRITY").toUpperCase()}`;
+                document.getElementById("targetName").textContent = target.name;
+                document.getElementById("targetEmoji").textContent = target.emoji || "🌍";
+                document.getElementById("targetDescription").textContent =
+                    "Everyone in the chat roasts this celebrity. No mercy!";
+                return;
+            }
+            targetTag.textContent = "🎯 THE ROAST TARGET";
+            document.getElementById("targetName").textContent =
+                target ? target.name : "Waiting for players";
+            document.getElementById("targetEmoji").textContent =
+                target ? (target.emoji || "🎯") : "🎯";
+            document.getElementById("targetDescription").textContent =
+                target
+                    ? "Today's main character. Unfortunately."
+                    : (room?.game?.currentPrompt || "Return to the lobby and add players.");
+        }
+
+        function renderPlayers() {
+            const list = document.getElementById("playersList");
+            if (!room) return;
+
+            const target = room.game?.currentTarget;
+            const chooser = room.game?.currentChooser;
+            const submittedIds = new Set(room.game?.submittedPlayerIds || []);
+            const votedIds = new Set(room.game?.votedPlayerIds || []);
+            const phase = room.game?.phase;
+
+            document.getElementById("playerCount").textContent =
+                `${room.players.length} PLAYER${room.players.length === 1 ? "" : "S"}`;
+
+            list.innerHTML = room.players.map((player) => {
+                const isTarget = target && target.type === "player" && player.id === target.id;
+                const isCurrentChooser = phase === "choosing" && chooser && player.id === chooser.id;
+                const isCurrent = session && player.id === session.playerId;
+
+                let statusLabel = "READY";
+                let statusClass = "";
+                if (!player.isConnected) {
+                    statusLabel = "OFFLINE";
+                    statusClass = "waiting";
+                } else if (isCurrentChooser) {
+                    statusLabel = "CHOOSING";
+                    statusClass = "waiting";
+                } else if (isTarget) {
+                    statusLabel = "TARGET";
+                    statusClass = "waiting";
+                } else if (phase === "answering") {
+                    statusLabel = submittedIds.has(player.id) ? "SUBMITTED ✓" : "WRITING...";
+                    statusClass = submittedIds.has(player.id) ? "" : "waiting";
+                } else if (phase === "voting") {
+                    statusLabel = votedIds.has(player.id) ? "VOTED ✓" : "VOTING...";
+                    statusClass = votedIds.has(player.id) ? "" : "waiting";
+                }
+
+                return `
+                    <div class="player">
+                        <div class="player-avatar">${escapeHTML(player.emoji || "😊")}</div>
+                        <div class="player-details">
+                            <h3>
+                                ${escapeHTML(player.name)}
+                                ${player.isHost ? " 👑" : ""}
+                                ${isCurrent ? " (You)" : ""}
+                            </h3>
+                            <p>${isTarget ? "Current roast target" : `${Number(player.score) || 0} pts`}</p>
+                        </div>
+                        <span class="player-status ${statusClass}">
+                            ${statusLabel}
+                        </span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderHostControls() {
+            const phase = room?.game?.phase;
+            const host = isHost();
+
+            startVotingBtn.style.display = host && phase === "answering" ? "inline-flex" : "none";
+            finishRoundBtn.style.display =
+                host && (phase === "answering" || phase === "voting") ? "inline-flex" : "none";
+            viewResultsBtn.style.display =
+                phase === "results" || phase === "finished" ? "inline-flex" : "none";
+        }
+
+        function renderRoastPanel() {
+            const g = room.game;
+            const phase = g.phase;
+            const submittedIds = g.submittedPlayerIds || [];
+            const alreadySubmitted = Boolean(session && submittedIds.includes(session.playerId));
+            const targetBlocked = isTargetRestricted();
+
+            if (phase !== "answering") {
+                submitRoastButton.disabled = true;
+                roastInput.disabled = true;
+                if (phase === "voting") {
+                    clearNotice("roastNotice");
+                }
+                return;
+            }
+
+            if (targetBlocked) {
+                submitRoastButton.disabled = true;
+                roastInput.disabled = true;
+                showNotice("roastNotice", "You are the roast target this round. Sit back and wait for voting!");
+            } else if (alreadySubmitted) {
+                submitRoastButton.disabled = true;
+                roastInput.disabled = true;
+                const targetIsPlayer =
+                    room.game?.currentTarget && room.game.currentTarget.type === "player";
+                const total = Math.max(
+                    1,
+                    room.players.filter((p) => p.isConnected).length -
+                        (targetIsPlayer && room.players.length > 2 ? 1 : 0)
+                );
+                showNotice("roastNotice", `Your roast is submitted! (${submittedIds.length}/${total} in) 🔥`);
+            } else {
+                submitRoastButton.disabled = isSubmittingRoast;
+                roastInput.disabled = isSubmittingRoast;
+                clearNotice("roastNotice");
+            }
+        }
+
+        function renderVotingPanel() {
+            const container = document.getElementById("finalRoastsList");
+            const g = room.game;
+            const phase = g.phase;
+
+            if (phase === "answering") {
+                const count = (g.submittedPlayerIds || []).length;
+                container.innerHTML = `
+                    <div class="empty-roasts">
+                        ${count === 0
+                            ? "No roasts submitted yet.<br>Be the first to submit one!"
+                            : `<strong>${count}</strong> roast${count === 1 ? "" : "s"} locked in!<br>Roasts will reveal when voting opens.`}
+                    </div>
+                `;
+                return;
+            }
+
+            if (phase === "results") {
+                renderRoundResults(container, g);
+                return;
+            }
+
+            if (phase === "finished") {
+                renderFinalLeaderboard(container, g);
+                return;
+            }
+
+            // Voting phase
+            const submissions = Array.isArray(g.submissions) ? g.submissions : [];
+            if (!submissions.length) {
+                container.innerHTML = `
+                    <div class="empty-roasts">
+                        No roasts were submitted this round.
+                    </div>
+                `;
+                return;
+            }
+
+            const votedIds = g.votedPlayerIds || [];
+            const alreadyVoted = Boolean(session && votedIds.includes(session.playerId));
+            const targetBlocked = isTargetRestricted();
+            const canVoteSelf = submissions.length === 1;
+
+            container.innerHTML = submissions.map((sub, index) => {
+                const isOwn = Boolean(session && sub.targetPlayerId === session.playerId);
+                const isSelected = selectedTargetId === sub.targetPlayerId;
+
+                let buttonText = "Vote for this Roast";
+                if (isOwn && !canVoteSelf) {
+                    buttonText = "Your Roast";
+                } else if (alreadyVoted) {
+                    buttonText = "Vote Submitted";
+                } else if (targetBlocked) {
+                    buttonText = "Target Cannot Vote";
+                } else if (isSelected) {
+                    buttonText = "Selected ✓";
+                }
+
+                const disabled =
+                    isSubmittingVote ||
+                    alreadyVoted ||
+                    targetBlocked ||
+                    (isOwn && !canVoteSelf);
+
+                const authorLabel =
+                    room.settings.anonymousVoting === false && sub.authorName
+                        ? ` · By ${escapeHTML(sub.authorEmoji ? sub.authorEmoji + " " : "")}${escapeHTML(sub.authorName)}`
+                        : " · Anonymous";
+
+                return `
+                    <div class="final-roast-card">
+                        <p>${escapeHTML(sub.text)}</p>
+                        <div class="roast-author">
+                            Roast ${index + 1}${authorLabel}
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-secondary vote-btn ${isSelected ? "selected" : ""}"
+                            data-target-id="${escapeHTML(sub.targetPlayerId)}"
+                            ${disabled ? "disabled" : ""}
+                        >
+                            ${buttonText}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            container.querySelectorAll(".vote-btn").forEach((btn) => {
+                btn.addEventListener("click", () => selectVote(btn.dataset.targetId));
+            });
+
+            if (alreadyVoted) {
+                showNotice("voteNotice", `Your vote has been recorded! (${votedIds.length} in) ✓`);
+            } else if (targetBlocked) {
+                showNotice("voteNotice", "You are this round's target, so you sit out voting.");
+            }
+        }
+
+        function renderRoundResults(container, g) {
+            const results = g.lastRoundResult?.results || [];
+            const totalRounds = Number(g.totalRounds || room.settings.totalRounds || 5);
+            const currentRound = Number(g.currentRound || 1);
+
+            const resultsHTML = results.length
+                ? results.map((entry) => {
+                    const suffix =
+                        entry.rank === 1 ? "st" :
+                        entry.rank === 2 ? "nd" :
+                        entry.rank === 3 ? "rd" : "th";
+                    const medal =
+                        entry.rank === 1 ? "🥇 " :
+                        entry.rank === 2 ? "🥈 " :
+                        entry.rank === 3 ? "🥉 " : "";
+                    return `
+                        <div class="final-roast-card">
+                            <p><strong>${medal}${entry.rank}${suffix} Place</strong></p>
+                            <p>${escapeHTML(entry.answer)}</p>
+                            <div class="roast-author">
+                                ${escapeHTML(entry.playerEmoji || "😎")} ${escapeHTML(entry.playerName)}
+                                · ${entry.votes} vote${entry.votes === 1 ? "" : "s"}
+                                · +${Number(entry.points) || 0} points
+                            </div>
+                        </div>
+                    `;
+                }).join("")
+                : `<div class="empty-roasts">No final roasts were submitted this round.</div>`;
+
+            const nextActionHTML = isHost()
+                ? `<button type="button" class="btn btn-primary full-btn" style="margin-top:12px;" id="nextRoundBtn">
+                        ${currentRound < totalRounds ? "Next Round →" : "Show Final Leaderboard"}
+                   </button>`
+                : `<div class="empty-roasts" style="margin-top:12px;">Waiting for the host to continue...</div>`;
+
+            container.innerHTML = `
+                <h3 style="color:var(--green);margin-bottom:8px;">
+                    🏆 Round ${currentRound} Results
+                </h3>
+                ${resultsHTML}
+                ${nextActionHTML}
+            `;
+
+            const nextBtn = document.getElementById("nextRoundBtn");
+            if (nextBtn) {
+                nextBtn.addEventListener("click", async () => {
+                    nextBtn.disabled = true;
+                    const res = await JSApp.emitAck(socket, "game:nextRound");
+                    if (!res.ok) {
+                        nextBtn.disabled = false;
+                        showNotice("voteNotice", res.error || "Could not start next round.");
+                    }
+                });
+            }
+        }
+
+        function renderFinalLeaderboard(container, g) {
+            const leaderboard = Array.isArray(g.leaderboard) ? g.leaderboard : [];
+            const actionHTML = isHost()
+                ? `<button type="button" class="btn btn-primary full-btn" style="margin-top:12px;" id="playAgainBtn">
+                        Back to Lobby
+                   </button>`
+                : `<button type="button" class="btn btn-outline full-btn" style="margin-top:12px;" id="viewFinalBtn">
+                        View Final Podium
+                   </button>`;
+
+            container.innerHTML = `
+                <h3 style="color:var(--green);margin-bottom:12px;">🏆 Final Scores</h3>
+                ${leaderboard.map((player) => `
+                    <div class="final-roast-card">
+                        <p>
+                            <strong>
+                                ${player.rank}. ${escapeHTML(player.emoji || "😎")}
+                                ${escapeHTML(player.name)}
+                            </strong>
+                        </p>
+                        <div class="roast-author">
+                            Total points: ${Number(player.score || 0)}
+                        </div>
+                    </div>
+                `).join("")}
+                ${actionHTML}
+            `;
+
+            const playAgainBtn = document.getElementById("playAgainBtn");
+            if (playAgainBtn) playAgainBtn.addEventListener("click", backToLobby);
+            const viewFinalBtn = document.getElementById("viewFinalBtn");
+            if (viewFinalBtn) viewFinalBtn.addEventListener("click", openResultsPage);
+        }
+
+        function renderGame() {
+            if (!room) return;
+
+            document.getElementById("roomCodeLabel").textContent = room.code || "------";
+            const me = getMe();
+            if (me) {
+                session = JSApp.saveSession({ isHost: me.isHost });
+            }
+
+            // Random rooms skip the lobby completely and wait right inside game.html
+            if (room.status === "waiting" || !room.game) {
+                if (room.isRandomRoom) {
+                    stopTimer();
+                    randomWaitingCard.classList.remove("hidden");
+                    chooserCard.classList.add("hidden");
+                    targetCard.classList.add("hidden");
+                    gameGrid.classList.add("hidden");
+                    document.getElementById("timerCaption").textContent = "RANDOM MATCHMAKING";
+                    document.getElementById("phaseTitle").textContent = "Waiting for another player...";
+                    document.getElementById("timerDisplay").textContent = `${room.players.length}/${room.settings.maxPlayers}`;
+                    document.getElementById("roundLabel").textContent = `ROOM ${room.code}`;
+                    randomWaitingText.textContent =
+                        `You're in random room ${room.code} (${room.players.length}/${room.settings.maxPlayers} players). As soon as someone else clicks "Join a random room", the game starts automatically!`;
+                    backLobbyBtn.textContent = "← Leave Room";
+                    renderPlayers();
+                    renderHostControls();
+                    return;
+                }
+                stopTimer();
+                window.location.href =
+                    "lobby.html?roomCode=" + encodeURIComponent(room.code);
+                return;
+            }
+
+            randomWaitingCard.classList.add("hidden");
+            backLobbyBtn.textContent = room.isRandomRoom ? "← Leave Room" : "← Back to Lobby";
+
+            const g = room.game;
+            const phase = g.phase;
+            const phaseKey = `${g.currentRound}-${phase}`;
+            if (phaseKey !== lastPhaseKey) {
+                lastPhaseKey = phaseKey;
+                selectedTargetId = null;
+                isChoosingTarget = false;
+                clearNotice("voteNotice");
+                if (phase === "answering") {
+                    roastInput.value = "";
+                    roastCounter.textContent = "0 / 280";
+                    clearNotice("roastNotice");
+                }
+            }
+
+            document.getElementById("roundLabel").textContent =
+                `ROUND ${g.currentRound || 1} / ${g.totalRounds || room.settings.totalRounds}`;
+
+            if (phase === "choosing") {
+                targetCard.classList.add("hidden");
+                gameGrid.classList.add("hidden");
+                document.getElementById("timerCaption").textContent = "TARGET SELECTION";
+                document.getElementById("phaseTitle").textContent = isChooser()
+                    ? "Your turn to choose!"
+                    : `${g.currentChooser?.name || "A player"} is picking...`;
+                startCountdown(g.phaseEndsAt);
+                renderChooserCard();
+                renderPlayers();
+                renderHostControls();
+                return;
+            }
+
+            chooserCard.classList.add("hidden");
+            targetCard.classList.remove("hidden");
+            gameGrid.classList.remove("hidden");
+
+            if (phase === "answering") {
+                document.getElementById("timerCaption").textContent = "TIME LEFT TO ROAST";
+                document.getElementById("phaseTitle").textContent = "Submit your best roast.";
+                document.getElementById("votingStatus").textContent = "ROAST PHASE";
+                document.getElementById("votingHint").textContent =
+                    "Voting opens when everyone submits or when the roast timer ends.";
+                startCountdown(g.phaseEndsAt);
+            } else if (phase === "voting") {
+                document.getElementById("timerCaption").textContent = "TIME LEFT TO VOTE";
+                document.getElementById("phaseTitle").textContent = "Choose the funniest roast.";
+                document.getElementById("votingStatus").textContent = "VOTING OPEN";
+                document.getElementById("votingHint").textContent =
+                    "Voting is now open! Choose one roast and confirm your vote.";
+                startCountdown(g.phaseEndsAt);
+            } else if (phase === "results") {
+                stopTimer();
+                document.getElementById("timerCaption").textContent = "ROUND COMPLETE";
+                document.getElementById("phaseTitle").textContent = "The votes are in!";
+                document.getElementById("votingStatus").textContent = "ROUND ENDED";
+                document.getElementById("votingHint").textContent =
+                    "Scores have been updated for this round.";
+                document.getElementById("timerDisplay").textContent = "🏆";
+            } else if (phase === "finished") {
+                stopTimer();
+                document.getElementById("timerCaption").textContent = "GAME COMPLETE";
+                document.getElementById("phaseTitle").textContent = "Final Leaderboard";
+                document.getElementById("votingStatus").textContent = "GAME FINISHED";
+                document.getElementById("votingHint").textContent =
+                    "All rounds are complete! Check out the final standings.";
+                document.getElementById("timerDisplay").textContent = "🏆";
+            }
+
+            renderTarget();
+            renderPlayers();
+            renderRoastPanel();
+            renderVotingPanel();
+            renderHostControls();
+        }
+
+        async function submitFinalRoast() {
+            if (!socket || !room || isSubmittingRoast) return;
+            clearNotice("roastNotice");
+
+            if (room.game?.phase !== "answering") {
+                showNotice("roastNotice", "The roast submission phase is closed.");
+                return;
+            }
+
+            const roastText = roastInput.value.trim();
+            if (!roastText) {
+                showNotice("roastNotice", "Please write a roast before submitting.");
+                roastInput.focus();
+                return;
+            }
+
+            isSubmittingRoast = true;
+            submitRoastButton.disabled = true;
+
+            const res = await JSApp.emitAck(socket, "game:submitAnswer", {
+                answer: roastText
+            });
+
+            isSubmittingRoast = false;
+
+            if (!res.ok) {
+                submitRoastButton.disabled = false;
+                showNotice("roastNotice", res.error || "Could not submit roast.");
+                return;
+            }
+
+            roastInput.value = "";
+            roastCounter.textContent = "0 / 280";
+            roastInput.disabled = true;
+            submitRoastButton.disabled = true;
+            showNotice("roastNotice", "Your roast has been submitted successfully! 🔥");
+        }
+
+        function selectVote(targetPlayerId) {
+            if (!room || room.game?.phase !== "voting") return;
+            selectedTargetId = targetPlayerId;
+            renderVotingPanel();
+
+            const notice = document.getElementById("voteNotice");
+            notice.innerHTML = `
+                <p>Your selection is ready. Confirm your vote below.</p>
+                <button
+                    type="button"
+                    class="btn btn-primary full-btn"
+                    style="margin-top:10px;"
+                    id="confirmVoteBtn"
+                >
+                    Confirm My Vote ✓
+                </button>
+            `;
+            notice.classList.add("show");
+
+            const confirmBtn = document.getElementById("confirmVoteBtn");
+            if (confirmBtn) confirmBtn.addEventListener("click", submitVote);
+        }
+
+        async function submitVote() {
+            if (!socket || !selectedTargetId || isSubmittingVote) return;
+            isSubmittingVote = true;
+
+            const res = await JSApp.emitAck(socket, "game:submitVote", {
+                targetPlayerId: selectedTargetId
+            });
+
+            isSubmittingVote = false;
+
+            if (!res.ok) {
+                showNotice("voteNotice", res.error || "Could not record your vote.");
+                return;
+            }
+
+            selectedTargetId = null;
+            showNotice("voteNotice", "Your vote has been recorded successfully! ✓");
+        }
+
+        async function backToLobby() {
+            stopTimer();
+            if (!socket || !room) {
+                window.location.href = "index.html";
+                return;
+            }
+            if (room.isRandomRoom) {
+                await JSApp.emitAck(socket, "room:leave");
+                JSApp.clearSession();
+                window.location.href = "index.html";
+                return;
+            }
+            if (isHost()) {
+                const res = await JSApp.emitAck(socket, "game:restart");
+                if (!res.ok) {
+                    showNotice("voteNotice", res.error || "Could not return to lobby.");
+                }
+                return;
+            }
+            const leave = confirm("Only the host can bring everyone back to the lobby. Leave this game and return home?");
+            if (!leave) return;
+            await JSApp.emitAck(socket, "room:leave");
+            JSApp.clearSession();
+            window.location.href = "index.html";
+        }
+
+        function openResultsPage() {
+            if (!room) return;
+            window.location.href =
+                "results.html?roomCode=" + encodeURIComponent(room.code);
+        }
+
+        roastInput.addEventListener("input", () => {
+            roastCounter.textContent = `${roastInput.value.length} / 280`;
+        });
+        submitRoastButton.addEventListener("click", submitFinalRoast);
+        choosePublicFigureBtn.addEventListener("click", () => selectTargetChoice("public_figure"));
+        startVotingBtn.addEventListener("click", async () => {
+            const res = await JSApp.emitAck(socket, "game:startVoting");
+            if (!res.ok) showNotice("roastNotice", res.error || "Could not start voting.");
+        });
+        finishRoundBtn.addEventListener("click", async () => {
+            const res = await JSApp.emitAck(socket, "game:finishRound");
+            if (!res.ok) showNotice("voteNotice", res.error || "Could not finish round.");
+        });
+        viewResultsBtn.addEventListener("click", openResultsPage);
+        backLobbyBtn.addEventListener("click", backToLobby);
+
+        async function initializeGame() {
+            const roomCode =
+                JSApp.getRoomCodeFromUrl() || (session && session.roomCode);
+
+            if (!roomCode || !session || !session.playerId) {
+                alert("No active game session found. Please create or join a room first.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            try {
+                socket = await JSApp.connectSocket();
+            } catch (err) {
+                alert(err.message || "Could not connect to backend server.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const joinRoom = async () => {
+                const res = await JSApp.emitAck(socket, "room:join", {
+                    roomCode,
+                    playerId: session.playerId,
+                    playerName: session.playerName,
+                    emoji: session.playerEmoji
+                });
+
+                if (!res.ok) {
+                    alert(res.error || "Could not rejoin this room.");
+                    JSApp.clearSession();
+                    window.location.href = "index.html";
+                    return;
+                }
+
+                room = res.room;
+                session = JSApp.saveSession({
+                    playerId: res.player.id,
+                    playerName: res.player.name,
+                    playerEmoji: res.player.emoji,
+                    roomCode: res.room.code,
+                    isHost: res.player.isHost
+                });
+                renderGame();
+            };
+
+            socket.on("room:updated", (updatedRoom) => {
+                room = updatedRoom;
+                renderGame();
+            });
+
+            socket.on("game:answerProgress", (progress) => {
+                if (room && room.game && room.game.phase === "answering") {
+                    room.game.submittedPlayerIds = progress.submittedPlayerIds;
+                    room.game.answerCount = progress.submittedCount;
+                    renderPlayers();
+                    renderRoastPanel();
+                    renderVotingPanel();
+                }
+            });
+
+            socket.on("game:voteProgress", (progress) => {
+                if (room && room.game && room.game.phase === "voting") {
+                    room.game.votedPlayerIds = progress.votedPlayerIds;
+                    room.game.voteCount = progress.voteCount;
+                    renderPlayers();
+                    renderVotingPanel();
+                }
+            });
+
+            socket.on("game:restarted", (payload) => {
+                stopTimer();
+                window.location.href =
+                    "lobby.html?roomCode=" + encodeURIComponent((payload && payload.roomCode) || roomCode);
+            });
+
+            socket.on("room:closed", () => {
+                stopTimer();
+                alert("This room was closed by the host.");
+                JSApp.clearSession();
+                window.location.href = "index.html";
+            });
+
+            socket.on("connect", () => {
+                if (room) joinRoom();
+            });
+
+            await joinRoom();
+        }
+
+        initializeGame();
+    </script>
+
+</body>
+
+</html>
