@@ -35,10 +35,33 @@ class User {
     };
   }
 
+  toState() {
+    return {
+      ...this.toJSON(),
+      socketId: this.socketId,
+    };
+  }
+
   static create(data) {
     const user = new User(data);
     users.set(user.id, user);
     return user;
+  }
+
+  static fromState(data) {
+    return Object.assign(new User(data), data);
+  }
+
+  static serializeAll() {
+    return Array.from(users.values(), (user) => user.toState());
+  }
+
+  static restoreAll(serializedUsers = []) {
+    users.clear();
+    for (const data of serializedUsers) {
+      const user = User.fromState(data);
+      users.set(user.id, user);
+    }
   }
 
   static findById(id) {

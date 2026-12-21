@@ -264,6 +264,27 @@ class Game {
     this.finishedAt = Date.now();
   }
 
+  toState() {
+    return {
+      ...this,
+      answers: Array.from(this.answers.entries()),
+      votes: Array.from(this.votes.entries()),
+    };
+  }
+
+  static fromState(data) {
+    const game = new Game({
+      roomCode: data.roomCode,
+      totalRounds: data.totalRounds,
+      customPrompts: data.customPrompts,
+    });
+    Object.assign(game, data, {
+      answers: new Map(data.answers || []),
+      votes: new Map(data.votes || []),
+    });
+    return game;
+  }
+
   toPublicJSON(playersMap, viewerPlayerId = null) {
     const base = {
       roomCode: this.roomCode,
