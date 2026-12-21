@@ -19,9 +19,7 @@ function getRedisClient() {
 
   if (!redisClient) {
     redisClient = new Redis(redisUrl, {
-      lazyConnect: true,
       maxRetriesPerRequest: 1,
-      enableOfflineQueue: false,
     });
   }
   return redisClient;
