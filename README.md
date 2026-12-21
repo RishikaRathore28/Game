@@ -7,7 +7,6 @@ A real-time multiplayer party game with a Node.js, Express, and Socket.IO backen
 Requires Node.js 18 or newer.
 
 ```powershell
-cd Backend
 npm install
 npm start
 ```
@@ -16,6 +15,12 @@ Open `http://localhost:3000`. The backend serves the sibling `Frontend/` directo
 
 ## Deploy to Vercel
 
-The root `vercel.json` serves `Frontend/` as static files. Requests under `/api/` are handled by the Vercel function in `api/`, including the Socket.IO WebSocket endpoint.
+The root `vercel.json` serves `Frontend/` as static files. Requests under `/api/` are handled by the Vercel function in `api/`, including the Socket.IO endpoint.
 
-Room and player state currently lives in server memory. Vercel can run multiple function instances, so reliable multiplayer across instances requires moving this state and Socket.IO event sharing to a shared store before scaling.
+Multiplayer state and Socket.IO broadcasts are shared through Upstash Redis. In the Vercel project:
+
+1. Create an Upstash Redis database on the Free plan and connect it to the project for Production and Preview.
+2. Name the connection `UPSTASH` so Vercel provides `UPSTASH_REDIS_URL`.
+3. Redeploy after connecting the database so the function receives the Redis environment variables.
+
+The Free plan currently includes 500,000 commands per month and 250 MB of data. Local development works without Redis but uses only in-memory state, so it is not shared across processes.
