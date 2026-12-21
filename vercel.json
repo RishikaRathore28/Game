@@ -1,4 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "Frontend"
+  "outputDirectory": "Frontend",
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/proxy?__vercel_path=/api/health"
+    },
+    {
+      "source": "/api/rooms",
+      "destination": "/api/proxy?__vercel_path=/api/rooms"
+    },
+    {
+      "source": "/api/rooms/:path*",
+      "destination": "/api/proxy?__vercel_path=/api/rooms/:path*"
+    },
+    {
+      "source": "/api/socket.io",
+      "destination": "/api/proxy?__vercel_path=/api/socket.io"
+    },
+    {
+      "source": "/api/socket.io/:path*",
+      "destination": "/api/proxy?__vercel_path=/api/socket.io/:path*"
+    }
+  ]
 }
